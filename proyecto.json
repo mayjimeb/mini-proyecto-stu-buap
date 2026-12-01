@@ -1,0 +1,13 @@
+{
+  "alias": "Jesus y Maicol",
+  "proyecto": "Sistema de Transporte Universitario BUAP",
+  "descripcion": "Aplicacion movil para la gestion del transporte universitario BUAP, incluyendo recargas, reservacion de asientos y boletos QR.",
+  "tecnologias": [
+    "Kotlin",
+    "Jetpack Compose",
+    "FastAPI",
+    "SQLite",
+    "JavaScript",
+    "GitHub"
+  ]
+}

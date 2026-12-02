@@ -256,8 +256,7 @@
 
 <script>
 
-const url =
-    "https://apellidoj421-source.github.io/mini-proyecto-stu-buap/proyecto.json";
+const url = new URL("./proyecto.json", window.location.href).href;
 
 document.getElementById("enlace").href = url;
 document.getElementById("enlace").textContent = url;

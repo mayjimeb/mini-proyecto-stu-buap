@@ -1,20 +1,352 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<title>Proyecto STU-BUAP</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STU-BUAP | Servicios Web</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+        }
+
+        header {
+            background: #111e33;
+            padding: 25px;
+            border-bottom: 2px solid #38bdf8;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #38bdf8;
+        }
+
+        header p {
+            color: #94a3b8;
+        }
+
+        main {
+            max-width: 950px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .tarjeta {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 18px;
+            border: 1px solid #334155;
+            box-shadow: 0 10px 30px #0003;
+        }
+
+        .etiqueta {
+            color: #38bdf8;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        #descripcion {
+            color: #cbd5e1;
+            line-height: 1.8;
+        }
+
+        .tecnologias {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .tecnologia {
+            background: #334155;
+            color: #7dd3fc;
+            padding: 10px 16px;
+            border-radius: 8px;
+        }
+
+        .funciones {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .funcion {
+            background: #0f172a;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .funcion span {
+            display: block;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .estado {
+            background: #0f172a;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 25px;
+            border-left: 4px solid #38bdf8;
+        }
+
+        #estado {
+            font-weight: bold;
+        }
+
+        .datos-http {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 20px 0;
+        }
+
+        .datos-http div {
+            flex: 1;
+        }
+
+        small {
+            color: #94a3b8;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #0284c7;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #0369a1;
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        a {
+            color: #38bdf8;
+            overflow-wrap: anywhere;
+        }
+
+        footer {
+            text-align: center;
+            color: #94a3b8;
+            padding: 25px;
+        }
+    </style>
 </head>
+
 <body>
 
-<h1>Sistema de Transporte Universitario BUAP</h1>
+<header>
+    <h1>🚌 STU-BUAP</h1>
+    <p>Sistema de Transporte Universitario</p>
+</header>
 
-<p><b>Alias:</b> Jesus y Maicol</p>
+<main>
+    <section class="tarjeta">
 
-<p><b>Proyecto:</b> Sistema de Transporte Universitario BUAP</p>
+        <p class="etiqueta">
+            PROYECTO ACADÉMICO | SERVICIOS WEB 2026
+        </p>
 
-<p><b>Descripción:</b> Aplicación móvil para la gestión del transporte universitario BUAP, incluyendo recargas, reservación de asientos y boletos QR.</p>
+        <h2 id="proyecto">Cargando proyecto...</h2>
 
-<p><b>Tecnologías:</b> Kotlin, Jetpack Compose, FastAPI, SQLite, JavaScript y GitHub.</p>
+        <p>
+            <strong>Desarrolladores:</strong>
+            <span id="alias">---</span>
+        </p>
+
+        <p id="descripcion"></p>
+
+        <div class="funciones">
+            <div class="funcion">
+                <span>💳</span>
+                Recargas
+            </div>
+
+            <div class="funcion">
+                <span>💺</span>
+                Reservaciones
+            </div>
+
+            <div class="funcion">
+                <span>📱</span>
+                Boletos QR
+            </div>
+        </div>
+
+        <h3>Tecnologías utilizadas</h3>
+
+        <div id="tecnologias" class="tecnologias"></div>
+
+        <div class="estado">
+
+            <p id="estado" role="status">
+                Consultando servicio web...
+            </p>
+
+            <div class="datos-http">
+                <div>
+                    <small>Método HTTP</small>
+                    <h3>GET</h3>
+                </div>
+
+                <div>
+                    <small>Respuesta HTTP</small>
+                    <h3 id="codigo">---</h3>
+                </div>
+
+                <div>
+                    <small>Formato</small>
+                    <h3 id="formato">---</h3>
+                </div>
+            </div>
+
+            <p>
+                <small>URL del servicio web:</small>
+            </p>
+
+            <a id="enlace" target="_blank" rel="noopener">
+                Ver servicio JSON
+            </a>
+
+            <p>
+                <small id="consulta"></small>
+            </p>
+
+        </div>
+
+        <br>
+
+        <button id="boton" onclick="consultarServicio()">
+            🔄 Consultar servicio web
+        </button>
+
+    </section>
+</main>
+
+<footer>
+    Benemérita Universidad Autónoma de Puebla<br>
+    Ingeniería en Tecnologías de la Información
+</footer>
+
+<script>
+
+const url =
+    "https://apellidoj421-source.github.io/mini-proyecto-stu-buap/proyecto.json";
+
+document.getElementById("enlace").href = url;
+document.getElementById("enlace").textContent = url;
+
+async function consultarServicio() {
+
+    const estado = document.getElementById("estado");
+    const boton = document.getElementById("boton");
+
+    boton.disabled = true;
+    estado.textContent = "Consultando servicio web...";
+    estado.style.color = "#38bdf8";
+
+    document.getElementById("codigo").textContent = "---";
+    document.getElementById("formato").textContent = "---";
+    document.getElementById("consulta").textContent = "";
+
+    try {
+
+        const respuesta = await fetch(url, {
+            method: "GET",
+            cache: "no-store"
+        });
+
+        document.getElementById("codigo").textContent =
+            respuesta.status + (respuesta.ok ? " OK" : "");
+
+        if (!respuesta.ok) {
+            throw new Error("Error HTTP " + respuesta.status);
+        }
+
+        const datos = await respuesta.json();
+
+        document.getElementById("proyecto").textContent =
+            datos.proyecto;
+
+        document.getElementById("alias").textContent =
+            datos.alias;
+
+        document.getElementById("descripcion").textContent =
+            datos.descripcion;
+
+        const contenedor =
+            document.getElementById("tecnologias");
+
+        contenedor.innerHTML = "";
+
+        datos.tecnologias.forEach(tecnologia => {
+
+            const elemento = document.createElement("span");
+
+            elemento.className = "tecnologia";
+            elemento.textContent = tecnologia;
+
+            contenedor.appendChild(elemento);
+
+        });
+
+        estado.textContent =
+            "✔ Servicio web conectado correctamente";
+
+        estado.style.color = "#4ade80";
+
+        document.getElementById("formato").textContent =
+            "JSON";
+
+        document.getElementById("consulta").textContent =
+            "Última consulta: " + new Date().toLocaleString();
+
+        console.log("Datos recibidos:", datos);
+
+    } catch (error) {
+
+        estado.textContent = "Error: " + error.message;
+        estado.style.color = "#f87171";
+
+        console.error(error);
+
+    } finally {
+
+        boton.disabled = false;
+
+    }
+
+}
+
+consultarServicio();
+
+</script>
 
 </body>
 </html>
